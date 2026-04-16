@@ -6,7 +6,7 @@ for Intellectual Property Protection of EaaS Models"
 
 This repository contains code for the POSTER method proposed in our paper. POSTER is a black-box fingerprinting technique designed to protect the intellectual property of EaaS (Embedding as a Service) models. It generates robust fingerprints that are resilient to common transformations such as rotation, scaling, and translation(RST). POSTER establishes EaaS model ownership through geometric analysis of embedding space’s topological structure, rather than relying on the modified training samples or triggers. The key innovation lies in modeling the victim and suspicious embeddings as point clouds, allowing us to perform robust spatial alignment and similarity measurement, which inherently resists RST attacks. Experiments evaluated on visual and textual embedding tasks verify the superiority and applicability. 
 
-![Introduction Screenshot](assets/result.png)
+![Introduction Screenshot](image.png)
 
 ## Experiments
 

@@ -3,38 +3,24 @@ import torch.nn as nn
 
 
 class ThreatStudentModel(nn.Module):
-    def __init__(
-        self,
-        input_dim: int = 1536,
-        hidden_dim: int = 1536,
-        output_dim: int = 1536,
-        dropout: float = 0.1,
-    ):
+    def __init__(self):
         super().__init__()
-        self.fc1 = nn.Linear(input_dim, hidden_dim)
-        self.fc2 = nn.Linear(hidden_dim, hidden_dim)
-        self.fc3 = nn.Linear(hidden_dim, hidden_dim)
-        self.fc4 = nn.Linear(hidden_dim, hidden_dim)
-        self.fc5 = nn.Linear(hidden_dim, hidden_dim)
-        self.fc6 = nn.Linear(hidden_dim, output_dim)
+        self.fc1 = nn.Linear(1536, 1024)
+        self.fc2 = nn.Linear(1024, 512)
+        self.fc3 = nn.Linear(512, 512)
+        self.fc4 = nn.Linear(512, 1024)
+        self.fc5 = nn.Linear(1024, 1536)
+        self.fc6 = nn.Linear(1536, 1536)
 
         self.act = nn.GELU()
-        self.dropout = nn.Dropout(dropout)
+        self.dropout = nn.Dropout(0.1)
 
-        self.skip1_proj = nn.Identity() if input_dim == hidden_dim else nn.Linear(input_dim, hidden_dim)
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        # Skip connection at layer 1.
+    def forward(self, x):
         h1 = self.dropout(self.act(self.fc1(x)))
-        h1 = h1 + self.skip1_proj(x)
-
         h2 = self.dropout(self.act(self.fc2(h1)))
         h3 = self.dropout(self.act(self.fc3(h2)))
 
-        # Skip connection at layer 4.
-        h4 = self.dropout(self.act(self.fc4(h3)))
-        h4 = h4 + h3
+        h4 = self.dropout(self.act(self.fc4(h3))) + h2
+        h5 = self.dropout(self.act(self.fc5(h4))) + h1
 
-        h5 = self.dropout(self.act(self.fc5(h4)))
-        out = self.fc6(h5)
-        return out
+        return self.fc6(h5)
